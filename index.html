@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Kids Video Factory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#151d33;border-bottom:1px solid #293653}
+h1{font-size:23px;margin:0 0 7px}
+.sub{color:#aab6d1;font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:#151d33;border:1px solid #293653;border-radius:13px;padding:16px;margin-bottom:15px}
+h2{font-size:17px;margin:0 0 15px}
+label{display:block;font-size:13px;color:#cbd5ed;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #3a4969;background:#0c1428;color:white;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:9px;padding:13px 16px;background:#6d7cff;color:white;font-weight:bold;font-size:14px;margin-top:14px;width:100%;cursor:pointer}
+button.secondary{background:#263653}
+.output{white-space:pre-wrap;line-height:1.55;font-size:14px;color:#e1e8ff;overflow-wrap:anywhere}
+.status{font-size:12px;color:#f6d58a;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
+footer{text-align:center;color:#7f8ba8;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 AI Kids Video Factory</h1>
+<div class="sub">Studio produksi video anak • Multi-bahasa • 3D Cinematic</div>
+</header>
+<main>
+<section class="card">
+<h2>1. Buat proyek video</h2>
+<label>Ide atau tema cerita</label>
+<textarea id="idea" placeholder="Contoh: seekor anak singa belajar berbagi dengan teman..."></textarea>
+
+<div class="grid">
+<div>
+<label>Bahasa video</label>
+<select id="lang">
+<option value="Indonesia">Indonesia</option>
+<option value="English">English</option>
+<option value="Português">Português</option>
+<option value="हिन्दी">Hindi</option>
+<option value="Filipino">Filipino</option>
+</select>
+</div>
+<div>
+<label>Durasi</label>
+<select id="duration">
+<option value="30">30 detik</option>
+<option value="45" selected>45 detik</option>
+<option value="60">60 detik</option>
+<option value="90">90 detik</option>
+</select>
+</div>
+</div>
+
+<label>Target penonton</label>
+<select id="market">
+<option>Indonesia</option>
+<option>Amerika Serikat</option>
+<option>India</option>
+<option>Brasil</option>
+<option>Filipina</option>
+<option>Internasional</option>
+</select>
+
+<label>Gaya animasi</label>
+<select id="style">
+<option>3D cinematic cartoon, family-friendly</option>
+<option>3D cute educational animation</option>
+<option>3D fantasy adventure</option>
+</select>
+
+<button onclick="createProject()">⚡ BUAT NASKAH & PROMPT VIDEO</button>
+<div class="status" id="status">Status: siap membuat konsep proyek.</div>
+</section>
+
+<section class="card">
+<h2>2. Hasil produksi</h2>
+<div id="output" class="output">Hasil naskah dan prompt akan muncul di sini setelah tombol dibuat ditekan.</div>
+<button class="secondary" onclick="downloadProject()">⬇ SIMPAN BRIEF PROYEK</button>
+<button class="secondary" onclick="copyProject()">SALIN HASIL</button>
+</section>
+
+<section class="card">
+<h2>3. Pemeriksaan sebelum upload</h2>
+<p class="sub">Video wajib diperiksa manusia sebelum dipublikasikan.</p>
+<label><input type="checkbox" id="check1" style="width:auto"> Cerita aman dan sesuai usia anak</label>
+<label><input type="checkbox" id="check2" style="width:auto"> Suara, gambar, dan musik sudah diperiksa</label>
+<label><input type="checkbox" id="check3" style="width:auto"> Hak penggunaan aset sudah dipastikan</label>
+<label><input type="checkbox" id="check4" style="width:auto"> Label audiens anak sudah ditentukan dengan benar</label>
+<div class="status">Upload otomatis belum diaktifkan. Persetujuan manual tetap diperlukan.</div>
+</section>
+</main>
+<footer>AI Kids Video Factory • Versi awal dashboard</footer>
+
+<script>
+let projectText = "";
+
+function createProject(){
+ const idea=document.getElementById("idea").value.trim();
+ if(!idea){
+  alert("Masukkan ide cerita terlebih dahulu.");
+  return;
+ }
+ const lang=document.getElementById("lang").value;
+ const duration=document.getElementById("duration").value;
+ const market=document.getElementById("market").value;
+ const style=document.getElementById("style").value;
+
+ projectText =
+`AI KIDS VIDEO FACTORY
+=====================
+
+IDE CERITA:
+${idea}
+
+TARGET PASAR:
+${market}
+
+BAHASA:
+${lang}
+
+DURASI:
+${duration} detik
+
+GAYA VISUAL:
+${style}
+
+INSTRUKSI PENULISAN NASKAH:
+Buat cerita anak yang orisinal, sederhana, hangat, lucu,
+mudah dipahami, dan memiliki nilai pendidikan.
+
+STRUKTUR:
+1. Hook menarik pada 3 detik pertama.
+2. Kenalkan karakter utama dan tujuan.
+3. Hadirkan masalah sederhana.
+4. Tampilkan usaha dan penyelesaian.
+5. Tutup dengan pesan positif.
+
+INSTRUKSI ANIMASI:
+Buat storyboard beberapa adegan dengan karakter konsisten.
+Gunakan ekspresi wajah jelas, gerakan alami, latar sinematik,
+pencahayaan 3D berkualitas film keluarga.
+Setiap adegan harus memiliki deskripsi visual, gerakan kamera,
+dialog, narasi, dan efek suara.
+
+INSTRUKSI AUDIO:
+Gunakan pengisi suara ceria dalam bahasa ${lang}.
+Dialog harus alami dan sesuai usia anak.
+Gunakan musik latar orisinal yang ceria dan tidak mengganggu dialog.
+
+FORMAT OUTPUT YANG DIMINTA:
+- Judul video
+- Hook
+- Naskah lengkap dengan pembagian waktu
+- Deskripsi karakter
+- Storyboard per adegan
+- Prompt gambar/video per adegan
+- Dialog dan narasi
+- Efek suara dan musik
+- Judul, deskripsi, dan kata kunci YouTube
+
+PENTING:
+Konten harus orisinal, aman untuk anak, tidak meniru karakter
+berhak cipta, dan harus diperiksa sebelum dipublikasikan.
+`;
+
+ document.getElementById("output").textContent=projectText;
+ document.getElementById("status").textContent="Brief proyek berhasil dibuat. Siap untuk tahap integrasi AI.";
+}
+
+function downloadProject(){
+ if(!projectText){alert("Buat proyek terlebih dahulu.");return;}
+ const blob=new Blob([projectText],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="brief-video-anak.txt";a.click();
+ URL.revokeObjectURL(url);
+}
+
+function copyProject(){
+ if(!projectText){alert("Buat proyek terlebih dahulu.");return;}
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(projectText)
+  .then(()=>alert("Hasil berhasil disalin."))
+  .catch(()=>alert("Silakan pilih dan salin teks hasil secara manual."));
+ }else{
+  alert("Silakan pilih dan salin teks hasil secara manual.");
+ }
+}
+</script>
+</body>
+</html>
